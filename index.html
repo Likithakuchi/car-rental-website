@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veloce Rent | Premium Car Rental Services</title>
+  <meta name="description" content="Rent premium, sports, luxury, and electric vehicles easily with Veloce Rent. Best rates, 24/7 roadside assistance, and instant booking calculator.">
+  
+  <!-- FontAwesome Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. Preloader Screen -->
+  <div id="preloader">
+    <div class="loader-spinner"></div>
+    <div class="logo">
+      <i class="fa-solid fa-car-rear" style="color: var(--primary);"></i>
+      <span>Veloce<span>Rent</span></span>
+    </div>
+    <p style="margin-top: 10px; font-size: 0.9rem; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase;">Igniting Engine...</p>
+  </div>
+
+  <!-- 2. Sticky Glass Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo">
+        <i class="fa-solid fa-car-rear"></i>
+        <span>Veloce<span>Rent</span></span>
+      </a>
+      
+      <ul class="nav-menu">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#cars" class="nav-link">Cars</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#offers" class="nav-link">Offers</a></li>
+        <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <!-- Favorites Shortcut Toggle -->
+        <button id="favorites-badge-toggle" class="btn-icon" title="View Favorites Only">
+          <i class="fa-solid fa-heart"></i>
+          <span id="favorites-count" style="position: absolute; top: -5px; right: -5px; background: var(--danger); color: white; border-radius: 50%; width: 18px; height: 18px; font-size: 0.7rem; display: none; align-items: center; justify-content: center; font-weight: bold;">0</span>
+        </button>
+        
+        <!-- Dark Mode Toggle -->
+        <button id="theme-toggle" class="btn-icon" title="Toggle Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        
+        <!-- Hamburger Menu (Mobile) -->
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-bg"></div>
+    <div class="container hero-grid">
+      <div class="hero-content scroll-animate">
+        <h1>Find, Compare & Rent a <span class="gradient-text">Premium Car</span> Instantly</h1>
+        <p>Choose from an exclusive fleet of electric, luxury SUVs, and sports cars. Transparent pricing, full coverage insurance, and seamless pick-up procedures.</p>
+        <div class="hero-btns">
+          <a href="#cars" class="btn btn-primary">Browse Fleet <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+        </div>
+      </div>
+      <div class="hero-image-container scroll-animate">
+        <img src="assets/hero_car.png" alt="Sleek Silver Electric Sports Car" class="hero-img">
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Search & Filter panel -->
+  <section class="search-section">
+    <div class="container">
+      <div class="search-box glass-card scroll-animate">
+        <h3 style="margin-bottom: 20px; font-size: 1.3rem;">Find Your Perfect Vehicle</h3>
+        
+        <div class="search-grid">
+          <!-- Text Search -->
+          <div class="search-field">
+            <label for="search-input">Keywords</label>
+            <input type="text" id="search-input" placeholder="Search brand, model, e.g. Tesla...">
+          </div>
+          
+          <!-- Brand -->
+          <div class="search-field">
+            <label for="brand-filter">Brand</label>
+            <select id="brand-filter">
+              <option value="all">All Brands</option>
+              <option value="tesla">Tesla</option>
+              <option value="land rover">Land Rover</option>
+              <option value="porsche">Porsche</option>
+              <option value="ford">Ford</option>
+              <option value="mini">MINI</option>
+              <option value="toyota">Toyota</option>
+              <option value="bmw">BMW</option>
+              <option value="chevrolet">Chevrolet</option>
+              <option value="lamborghini">Lamborghini</option>
+              <option value="ferrari">Ferrari</option>
+              <option value="delorean">DeLorean</option>
+            </select>
+          </div>
+          
+          <!-- Category Selector (Checkboxes mapped inside search) -->
+          <div class="search-field">
+            <label>Quick Selections</label>
+            <div class="category-tags">
+              <span class="category-tag active" data-category="all">All</span>
+              <span class="category-tag" data-category="electric">Electric</span>
+              <span class="category-tag" data-category="suv">SUV</span>
+              <span class="category-tag" data-category="sports">Sports</span>
+              <span class="category-tag" data-category="hatchback">Hatchback</span>
+            </div>
+          </div>
+          
+          <!-- Filter Trigger -->
+          <div class="search-btn-wrap" style="width: 100%;">
+            <a href="#cars" class="btn btn-primary" style="width: 100%;">Search Fleet</a>
+          </div>
+        </div>
+        
+        <!-- Expandable Advanced filters -->
+        <button id="expand-filters" class="filter-expand-btn">
+          More Filters <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        
+        <div class="advanced-filters">
+          <!-- Price Range -->
+          <div class="price-range-container">
+            <label for="price-filter" style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">Max Budget: <span id="price-filter-val" style="color: var(--primary); font-weight: 700;">$500</span>/day</label>
+            <div class="price-slider-wrap">
+              <input type="range" id="price-filter" min="70" max="500" step="5" value="500">
+            </div>
+          </div>
+          
+          <!-- Seating Capacity -->
+          <div class="search-field">
+            <label for="seats-filter">Capacity</label>
+            <select id="seats-filter">
+              <option value="all">Any Seats</option>
+              <option value="2">2 Seats (Sport)</option>
+              <option value="5">5 Seats (Sedan/EV)</option>
+              <option value="7">7+ Seats (SUV/Minivan)</option>
+            </select>
+          </div>
+          
+          <!-- Rating filter -->
+          <div class="search-field">
+            <label for="rating-filter">Minimum Review</label>
+            <select id="rating-filter">
+              <option value="1">All Ratings</option>
+              <option value="4.5">4.5+ Stars</option>
+              <option value="4.8">4.8+ Stars</option>
+              <option value="5.0">5.0 Stars (Perfect)</option>
+            </select>
+          </div>
+          
+          <!-- Availability filter -->
+          <div class="search-field">
+            <label for="availability-filter">Availability</label>
+            <select id="availability-filter">
+              <option value="all">All Fleet</option>
+              <option value="available">Available Now</option>
+              <option value="unavailable">Reserved Cars</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Car Listings -->
+  <section id="cars" class="section-padding">
+    <div class="container">
+      <div class="section-header scroll-animate">
+        <h2>Our Fleet Showcase</h2>
+        <p>Explore high-fidelity vehicles loaded with cutting-edge tech. Toggle favorites, add cars to compare specs side by side, and calculate pricing live.</p>
+      </div>
+      
+      <!-- Dynamically Rendered Cars -->
+      <div id="cars-container" class="cars-grid">
+        <!-- JS inserts card elements here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Special Offers Section -->
+  <section id="offers" class="section-padding" style="background: rgba(99, 102, 241, 0.02);">
+    <div class="container">
+      <div class="section-header scroll-animate">
+        <h2>Special Promotion Offers</h2>
+        <p>Take advantage of limited-time discounts. Apply these coupon codes inside the booking calculator to claim your rate discount.</p>
+      </div>
+      
+      <div class="offers-grid">
+        <!-- Weekend Discount -->
+        <div class="offer-card primary scroll-animate">
+          <span class="offer-badge">10% OFF</span>
+          <div>
+            <h3 style="font-size: 1.5rem; margin: 12px 0 8px;">Weekend Escape</h3>
+            <p style="font-size: 0.9rem; opacity: 0.9;">Apply on rental periods of 3+ days checking out over Friday to Sunday.</p>
+          </div>
+          <div>
+            <div class="offer-code" onclick="navigator.clipboard.writeText('WEEKEND10'); showToast('Coupon code WEEKEND10 copied!', 'info')">WEEKEND10</div>
+            <span style="font-size: 0.75rem; display: block; margin-top: 8px; opacity: 0.8;">Click code to copy</span>
+          </div>
+        </div>
+        
+        <!-- Student Discount -->
+        <div class="offer-card dark scroll-animate">
+          <span class="offer-badge" style="background: rgba(168, 85, 247, 0.3);">15% OFF</span>
+          <div>
+            <h3 style="font-size: 1.5rem; margin: 12px 0 8px;">Student Scholar</h3>
+            <p style="font-size: 0.9rem; opacity: 0.9;">Exclusive discount for students. Bring your valid academic ID at pickup.</p>
+          </div>
+          <div>
+            <div class="offer-code" onclick="navigator.clipboard.writeText('STUDENT15'); showToast('Coupon code STUDENT15 copied!', 'info')">STUDENT15</div>
+            <span style="font-size: 0.75rem; display: block; margin-top: 8px; opacity: 0.8;">Click code to copy</span>
+          </div>
+        </div>
+        
+        <!-- Corporate Offers -->
+        <div class="offer-card primary scroll-animate" style="background: linear-gradient(135deg, var(--secondary), var(--accent));">
+          <span class="offer-badge">20% OFF</span>
+          <div>
+            <h3 style="font-size: 1.5rem; margin: 12px 0 8px;">Corporate Travel</h3>
+            <p style="font-size: 0.9rem; opacity: 0.9;">For business meetings and long-term business account reservations.</p>
+          </div>
+          <div>
+            <div class="offer-code" onclick="navigator.clipboard.writeText('CORP20'); showToast('Coupon code CORP20 copied!', 'info')">CORP20</div>
+            <span style="font-size: 0.75rem; display: block; margin-top: 8px; opacity: 0.8;">Click code to copy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Why Choose Us -->
+  <section id="services" class="section-padding">
+    <div class="container">
+      <div class="section-header scroll-animate">
+        <h2>Why Choose Veloce Rent</h2>
+        <p>We combine digital convenience with luxury automobile excellence to deliver an premium user rental journey.</p>
+      </div>
+      
+      <div class="features-grid">
+        <!-- Box 1 -->
+        <div class="feature-box glass-card scroll-animate">
+          <div class="feature-icon-wrap"><i class="fa-solid fa-tags"></i></div>
+          <h3 style="font-size: 1.2rem; margin-bottom: 12px;">Affordable Prices</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">No hidden fees. What you see is what you pay, with instant calculator breakdown sheets.</p>
+        </div>
+        
+        <!-- Box 2 -->
+        <div class="feature-box glass-card scroll-animate">
+          <div class="feature-icon-wrap"><i class="fa-solid fa-headset"></i></div>
+          <h3 style="font-size: 1.2rem; margin-bottom: 12px;">24/7 Support</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">Customer care staff and mechanical dispatch standing by 24 hours a day, 365 days a year.</p>
+        </div>
+        
+        <!-- Box 3 -->
+        <div class="feature-box glass-card scroll-animate">
+          <div class="feature-icon-wrap"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3 style="font-size: 1.2rem; margin-bottom: 12px;">Fully Insured</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">Every booking includes standard collision, theft, and comprehensive passenger protection.</p>
+        </div>
+        
+        <!-- Box 4 -->
+        <div class="feature-box glass-card scroll-animate">
+          <div class="feature-icon-wrap"><i class="fa-solid fa-bolt"></i></div>
+          <h3 style="font-size: 1.2rem; margin-bottom: 12px;">Easy Digital Booking</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">Configure pick up terms, select insurance cover, apply promos, and confirm booking in 2 minutes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Branch Locations -->
+  <section class="section-padding" style="background: rgba(99, 102, 241, 0.01); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="section-header scroll-animate">
+        <h2>Branch Hub Locations</h2>
+        <p>Pick up or return your keys at any of our downtown hubs. Click a location below to view hours and load interactive directions.</p>
+      </div>
+      
+      <div class="branches-grid">
+        <div class="branches-list">
+          <!-- Hub 1 -->
+          <div class="branch-card glass-card active scroll-animate" data-query="Central Park, New York, NY">
+            <div class="branch-header">
+              <h3 style="font-size: 1.15rem;">Manhattan Executive Hub</h3>
+              <span class="offer-badge" style="background: var(--primary);">Main HQ</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;"><i class="fa-solid fa-map-pin"></i> 745 5th Ave, New York, NY 10151</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted);"><i class="fa-solid fa-clock"></i> 8:00 AM - 10:00 PM Daily</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted);"><i class="fa-solid fa-phone"></i> +1 (212) 555-0199</p>
+          </div>
+          
+          <!-- Hub 2 -->
+          <div class="branch-card glass-card scroll-animate" data-query="Rodeo Drive, Beverly Hills, CA">
+            <div class="branch-header">
+              <h3 style="font-size: 1.15rem;">Beverly Hills Luxury Hub</h3>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;"><i class="fa-solid fa-map-pin"></i> 328 N Rodeo Dr, Beverly Hills, CA 90210</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted);"><i class="fa-solid fa-clock"></i> 9:00 AM - 9:00 PM Daily</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted);"><i class="fa-solid fa-phone"></i> +1 (310) 555-0144</p>
+          </div>
+          
+          <!-- Hub 3 -->
+          <div class="branch-card glass-card scroll-animate" data-query="Miami Beach, FL">
+            <div class="branch-header">
+              <h3 style="font-size: 1.15rem;">Miami Coastline Hub</h3>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;"><i class="fa-solid fa-map-pin"></i> 1120 Ocean Dr, Miami Beach, FL 33139</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted);"><i class="fa-solid fa-clock"></i> 8:00 AM - Midnight Daily</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted);"><i class="fa-solid fa-phone"></i> +1 (305) 555-0175</p>
+          </div>
+        </div>
+        
+        <!-- Embedded Google Maps -->
+        <div class="map-container scroll-animate">
+          <iframe id="location-map" src="https://maps.google.com/maps?q=Central%20Park,%20New%20York,%20NY&t=&z=13&ie=UTF8&iwloc=&output=embed" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Customer Reviews -->
+  <section id="testimonials" class="section-padding">
+    <div class="container">
+      <div class="section-header scroll-animate">
+        <h2>What Our Customers Say</h2>
+        <p>Read transparent testimonials from international visitors, business owners, and automotive enthusiasts.</p>
+      </div>
+      
+      <div class="testimonials-grid">
+        <!-- Review 1 -->
+        <div class="testimonial-card glass-card scroll-animate">
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p style="font-size: 0.95rem; font-style: italic; line-height: 1.7;">"I rented the Tesla Model S for a week. The battery was fully charged, pickup took exactly 90 seconds, and the digital code key worked flawlessly. Top service!"</p>
+          <div class="reviewer-info">
+            <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold;">AS</div>
+            <div class="reviewer-details">
+              <h4>Alex Sanders</h4>
+              <span>Rented Tesla Model S &bull; June 2026</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Review 2 -->
+        <div class="testimonial-card glass-card scroll-animate">
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star-half-stroke"></i>
+          </div>
+          <p style="font-size: 0.95rem; font-style: italic; line-height: 1.7;">"Excellent luxury SUV fleet. The Range Rover Sport was immaculate. Customer service was highly helpful setting up kid booster seats before I arrived."</p>
+          <div class="reviewer-info">
+            <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--secondary); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold;">MD</div>
+            <div class="reviewer-details">
+              <h4>Marcus Dubois</h4>
+              <span>Rented Range Rover Sport &bull; May 2026</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Review 3 -->
+        <div class="testimonial-card glass-card scroll-animate">
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p style="font-size: 0.95rem; font-style: italic; line-height: 1.7;">"A dream car rental experience! The Porsche 911 GT3 was an absolute rocket, perfectly detailed. Best price you can find for high performance sports cars."</p>
+          <div class="reviewer-info">
+            <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold;">SK</div>
+            <div class="reviewer-details">
+              <h4>Sarah Koenig</h4>
+              <span>Rented Porsche 911 GT3 &bull; July 2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. FAQ Accordion Section -->
+  <section id="about" class="section-padding" style="background: rgba(99, 102, 241, 0.01); border-top: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="section-header scroll-animate">
+        <h2>Frequently Asked Questions</h2>
+        <p>Got questions about documents, deposits, or policies? Check these accordion sections for answers.</p>
+      </div>
+      
+      <div class="faq-wrap">
+        <!-- FAQ 1 -->
+        <div class="faq-item glass-card scroll-animate">
+          <button class="faq-question">
+            <span>How do I rent a car?</span>
+            <i class="fa-solid fa-plus faq-icon"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Simply choose your preferred car from our listing section, click "Book Now", fill in your contact information and rental dates, and submit. You will receive an instant booking code confirmation sheet to show at pickup.</p>
+          </div>
+        </div>
+        
+        <!-- FAQ 2 -->
+        <div class="faq-item glass-card scroll-animate">
+          <button class="faq-question">
+            <span>What documents are required at pickup?</span>
+            <i class="fa-solid fa-plus faq-icon"></i>
+          </button>
+          <div class="faq-answer">
+            <p>You must present a valid Government-issued Driver's license (in English or accompanied by an International Driving Permit) and a valid Credit Card under the main driver's legal name.</p>
+          </div>
+        </div>
+        
+        <!-- FAQ 3 -->
+        <div class="faq-item glass-card scroll-animate">
+          <button class="faq-question">
+            <span>Can I cancel or modify my booking?</span>
+            <i class="fa-solid fa-plus faq-icon"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Yes. Free cancellation and full deposit refund are available if requested at least 24 hours prior to your scheduled pickup time. Modifications can be handled through our support desk.</p>
+          </div>
+        </div>
+        
+        <!-- FAQ 4 -->
+        <div class="faq-item glass-card scroll-animate">
+          <button class="faq-question">
+            <span>Is fuel/electricity charging cost included?</span>
+            <i class="fa-solid fa-plus faq-icon"></i>
+          </button>
+          <div class="faq-answer">
+            <p>No. Electric vehicles will be provided with at least 80% charge and should be returned with reasonable charge. Petrol/Diesel cars are provided with a full tank and must be returned with a full tank to avoid refueling penalties.</p>
+          </div>
+        </div>
+        
+        <!-- FAQ 5 -->
+        <div class="faq-item glass-card scroll-animate">
+          <button class="faq-question">
+            <span>What payment methods are accepted?</span>
+            <i class="fa-solid fa-plus faq-icon"></i>
+          </button>
+          <div class="faq-answer">
+            <p>We accept major credit cards (Visa, MasterCard, American Express), debit cards, and secure electronic bank transfer checks. Cash payments are not accepted for vehicle deposits.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Contact Section -->
+  <section id="contact" class="section-padding">
+    <div class="container">
+      <div class="section-header scroll-animate">
+        <h2>Connect With Us</h2>
+        <p>Need support or special event booking coordination? Drop us an email, call our office, or submit the contact form below.</p>
+      </div>
+      
+      <div class="contact-grid">
+        <!-- Contact Info -->
+        <div class="contact-info-panel scroll-animate">
+          <div class="contact-item">
+            <div class="contact-icon-box"><i class="fa-solid fa-map-location-dot"></i></div>
+            <div class="contact-details">
+              <h4>Corporate Headquarters</h4>
+              <p>745 5th Ave, Manhattan, New York, NY 10151</p>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="contact-icon-box"><i class="fa-solid fa-phone-volume"></i></div>
+            <div class="contact-details">
+              <h4>Direct Support Phone</h4>
+              <p>+1 (212) 555-0199 (HQ Hotline)</p>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="contact-icon-box"><i class="fa-solid fa-envelope-open-text"></i></div>
+            <div class="contact-details">
+              <h4>Customer Support Email</h4>
+              <p>support@velocerent.com &bull; reservations@velocerent.com</p>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="contact-icon-box"><i class="fa-solid fa-business-time"></i></div>
+            <div class="contact-details">
+              <h4>Customer Support Office Hours</h4>
+              <p>Mon - Sun: 8:00 AM - Midnight (EST)</p>
+            </div>
+          </div>
+          
+          <div style="margin-top: 10px;">
+            <h4>Follow Us</h4>
+            <div class="social-links">
+              <a href="#" class="btn-icon"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" class="btn-icon"><i class="fa-brands fa-twitter"></i></a>
+              <a href="#" class="btn-icon"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#" class="btn-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Contact Form -->
+        <form id="contact-form-element" class="contact-form glass-card scroll-animate">
+          <h3 style="margin-bottom: 24px;">Send Message</h3>
+          
+          <div class="form-group-row" style="margin-bottom: 16px;">
+            <div class="form-group">
+              <label for="contact-name">Your Full Name *</label>
+              <input type="text" id="contact-name" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label for="contact-email">Email Address *</label>
+              <input type="email" id="contact-email" placeholder="john@example.com" required>
+            </div>
+          </div>
+          
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label for="contact-subject">Message Subject *</label>
+            <input type="text" id="contact-subject" placeholder="Inquiry about sports rentals" required>
+          </div>
+          
+          <div class="form-group" style="margin-bottom: 24px;">
+            <label for="contact-message">Detailed Message *</label>
+            <textarea id="contact-message" rows="5" placeholder="Write your message details here..." required></textarea>
+          </div>
+          
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Send Inquiry <i class="fa-regular fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-col">
+          <div class="logo" style="color: white; margin-bottom: 20px;">
+            <i class="fa-solid fa-car-rear" style="color: var(--primary);"></i>
+            <span>Veloce<span>Rent</span></span>
+          </div>
+          <p style="font-size: 0.9rem; margin-bottom: 20px;">Premium and exotic automobile rentals. Safe journeys, top quality, zero hassle digital agreements.</p>
+          <p style="font-size: 0.8rem; color: #64748b;">Licensed under State Transport Authority Reg No. #394-VEL-NY</p>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Popular Car Classes</h4>
+          <ul class="footer-links">
+            <li><a href="#cars">Electric Supercars</a></li>
+            <li><a href="#cars">Luxury Family SUVs</a></li>
+            <li><a href="#cars">Exotic Track Coupes</a></li>
+            <li><a href="#cars">Compact Urban Hatches</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Company Links</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home Fleet</a></li>
+            <li><a href="#services">Hub Support Services</a></li>
+            <li><a href="#offers">Special Offers</a></li>
+            <li><a href="#about">FAQ Answers</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Support Centers</h4>
+          <ul class="footer-links">
+            <li><a href="#contact">New York Hub</a></li>
+            <li><a href="#contact">Beverly Hills Hub</a></li>
+            <li><a href="#contact">Miami Coastline Hub</a></li>
+            <li><a href="#contact">Roadside SOS dispatch</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 Veloce Rent Corporation. All rights reserved. Designed for premium automotive rental excellence.</p>
+        <div style="display: flex; gap: 16px;">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Agreements</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 13. Compare Cars Drawer -->
+  <div id="compare-drawer" class="compare-drawer">
+    <div class="compare-drawer-header">
+      <h3 style="font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">
+        <i class="fa-solid fa-arrows-left-right text-primary"></i> 
+        Specification Comparison Panel
+      </h3>
+      <button class="btn btn-secondary" onclick="state.compareList = []; updateCompareDrawer(); renderCars();" style="padding: 6px 12px; font-size: 0.8rem;">Clear All</button>
+    </div>
+    <div class="compare-drawer-content">
+      <div id="compare-items-wrap" class="compare-cards-wrap">
+        <!-- JS inserts mini car blocks here -->
+      </div>
+      <div id="compare-table-container">
+        <!-- JS inserts comparison spec table here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 14. Car Details Modal -->
+  <div id="details-modal" class="modal-overlay">
+    <div class="modal-container glass-card">
+      <div class="modal-close" onclick="closeModal('details-modal')"><i class="fa-solid fa-xmark"></i></div>
+      
+      <h2 class="modal-title">Porsche 911 GT3</h2>
+      <p class="details-subtitle" style="font-size: 0.85rem; color: var(--primary); font-weight: 600; text-transform: uppercase; margin-bottom: 20px;"></p>
+      
+      <div class="details-grid">
+        <!-- Gallery -->
+        <div class="details-gallery">
+          <div class="main-image-wrap">
+            <img id="details-main-img" src="" alt="Main Gallery Image">
+          </div>
+          <div id="details-thumbnails" class="gallery-thumbnails">
+            <!-- Thumbs dynamically inserted -->
+          </div>
+          <p style="font-size: 0.75rem; color: var(--text-muted); text-align: center;"><i class="fa-solid fa-magnifying-glass-plus"></i> Click main image to open zoomable Lightroom gallery</p>
+        </div>
+        
+        <!-- Info Column -->
+        <div class="details-info">
+          <div class="details-title-section">
+            <h3 style="font-size: 1.15rem; margin-bottom: 12px;">Technical Specs Overview</h3>
+            <div class="specs-list">
+              <div class="spec-row"><span>Engine Type</span> <span id="details-engine">-</span></div>
+              <div class="spec-row"><span>Fuel Consumption</span> <span id="details-mileage">-</span></div>
+              <div class="spec-row"><span>Capacity</span> <span id="details-seats">-</span></div>
+              <div class="spec-row"><span>Fuel Category</span> <span id="details-fuel">-</span></div>
+              <div class="spec-row"><span>Gearbox Type</span> <span id="details-trans">-</span></div>
+              <div class="spec-row"><span>Rental Pricing</span> <span>$<span id="details-price">-</span> / day</span></div>
+            </div>
+          </div>
+          
+          <div class="details-title-section" style="margin-top: 16px;">
+            <h3 style="font-size: 1.15rem; margin-bottom: 12px;">Equipment Features</h3>
+            <div class="details-features-grid">
+              <!-- Insert AC/GPS features here -->
+            </div>
+          </div>
+          
+          <div style="margin-top: 16px;">
+            <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Safety Parameters</h3>
+            <ul id="details-safety-list" style="padding-left: 20px; font-size: 0.85rem; display: flex; flex-direction: column; gap: 4px;">
+              <!-- Safety bullet points -->
+            </ul>
+          </div>
+          
+          <button class="btn btn-primary modal-book-cta" style="margin-top: 24px; width: 100%;">Book This Car Now <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 15. Booking & Calculator Modal -->
+  <div id="booking-modal" class="modal-overlay">
+    <div class="modal-container glass-card" style="max-width: 850px;">
+      <div id="close-booking-modal" class="modal-close"><i class="fa-solid fa-xmark"></i></div>
+      
+      <h2 id="booking-car-title">Rental Booking: Tesla Model S</h2>
+      <p id="booking-car-price-meta" style="font-size: 0.85rem; color: var(--primary); font-weight: 600; text-transform: uppercase; margin-bottom: 24px;"></p>
+      
+      <form id="rental-booking-form">
+        <div class="booking-grid">
+          <!-- Client Form -->
+          <div class="booking-form-wrap">
+            <h3 style="font-size: 1.15rem; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">Customer Information</h3>
+            
+            <div class="form-group-row">
+              <div class="form-group">
+                <label for="booking-name">Full Legal Name *</label>
+                <input type="text" id="booking-name" placeholder="John Doe" required>
+              </div>
+              <div class="form-group">
+                <label for="booking-email">Email Address *</label>
+                <input type="email" id="booking-email" placeholder="john.doe@gmail.com" required>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="booking-phone">Mobile Phone Contact *</label>
+              <input type="tel" id="booking-phone" placeholder="+1 (212) 555-0101" required>
+            </div>
+            
+            <h3 style="font-size: 1.15rem; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; margin-top: 16px;">Rental Reservation Details</h3>
+            
+            <div class="form-group-row">
+              <div class="form-group">
+                <label for="booking-car-select">Selected Rental Car</label>
+                <select id="booking-car-select">
+                  <!-- JS builds options list -->
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="booking-pickup-loc">Pickup Hub Branch *</label>
+                <select id="booking-pickup-loc" required>
+                  <option value="Manhattan Executive Hub">Manhattan Executive Hub</option>
+                  <option value="Beverly Hills Luxury Hub">Beverly Hills Luxury Hub</option>
+                  <option value="Miami Coastline Hub">Miami Coastline Hub</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="form-group-row">
+              <div class="form-group">
+                <label for="booking-pickup-date">Pickup Date *</label>
+                <input type="date" id="booking-pickup-date" required>
+              </div>
+              <div class="form-group">
+                <label for="booking-pickup-time">Pickup Time</label>
+                <input type="time" id="booking-pickup-time" value="10:00">
+              </div>
+            </div>
+            
+            <div class="form-group-row">
+              <div class="form-group">
+                <label for="booking-return-date">Return Date *</label>
+                <input type="date" id="booking-return-date" required>
+              </div>
+              <div class="form-group">
+                <label for="booking-return-time">Return Time</label>
+                <input type="time" id="booking-return-time" value="10:00">
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label style="display: flex; align-items: center; gap: 8px; font-weight: 500; cursor: pointer; font-size: 0.9rem;">
+                <input type="checkbox" id="booking-insurance" style="width:16px; height:16px;"> 
+                Add Full Coverage Collision Damage Waiver Insurance (+$15/day)
+              </label>
+            </div>
+            
+            <div class="form-group">
+              <label for="booking-promo">Promotion Coupon Code</label>
+              <div style="display:flex; gap:8px;">
+                <input type="text" id="booking-promo" placeholder="Enter coupon, e.g. WEEKEND10">
+              </div>
+              <span id="promo-status-msg" style="font-size:0.8rem; font-weight:600; display:block; margin-top:4px;"></span>
+            </div>
+            
+            <div class="form-group">
+              <label for="booking-notes">Special Assistance Requests</label>
+              <textarea id="booking-notes" rows="2" placeholder="e.g. child car seats, GPS instructions, extra pilot parameters..."></textarea>
+            </div>
+          </div>
+          
+          <!-- Pricing Summary -->
+          <div class="price-summary-panel glass-card" style="background: rgba(99, 102, 241, 0.02); display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <h3 class="summary-heading">Calculation Summary</h3>
+              <div class="summary-row"><span>Rental Duration:</span> <span id="calc-days">0 Day(s)</span></div>
+              <div class="summary-row"><span>Base Daily Total:</span> <span id="calc-base">$0</span></div>
+              <div class="summary-row"><span>Premium Insurance:</span> <span id="calc-insurance">$0</span></div>
+              <div class="summary-row"><span>Federal Tax (10%):</span> <span id="calc-tax">$0</span></div>
+              <div class="summary-row discount"><span>Applied Savings Discount:</span> <span id="calc-discount">-$0</span></div>
+              <div class="summary-row total"><span>Total Payable:</span> <span id="calc-total">$0</span></div>
+            </div>
+            
+            <div style="margin-top: 24px;">
+              <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 16px; line-height: 1.4;"><i class="fa-solid fa-lock"></i> All personal and credit details are secured via SSL checks. Vehicle keys provided upon digital registration signature at branch.</p>
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Confirm Rental Booking <i class="fa-solid fa-circle-check"></i></button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 16. Success Confirmation Popup -->
+  <div id="success-popup" class="modal-overlay">
+    <div class="success-popup glass-card">
+      <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+      <h2 style="font-size: 1.6rem; margin-bottom: 8px;">Booking Confirmed Successfully</h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">Your rental agreement has been compiled. Show this reservation details code at pickup branch.</p>
+      
+      <div id="booking-success-summary" style="padding: 16px; border-radius: var(--radius-md); background: rgba(99, 102, 241, 0.03); border: 1px solid var(--border-color); margin-top: 16px;">
+        <!-- Filled dynamically -->
+      </div>
+      
+      <button id="close-success-popup" class="btn btn-primary" style="margin-top: 24px; width: 100%;">Awesome, got it!</button>
+    </div>
+  </div>
+
+  <!-- 17. Image Lightroom Zoom Lightbox -->
+  <div id="lightbox" class="lightbox">
+    <span class="lightbox-close"><i class="fa-solid fa-xmark"></i></span>
+    <button class="lightbox-btn lightbox-prev"><i class="fa-solid fa-chevron-left"></i></button>
+    <img id="lightbox-img" class="lightbox-content" src="" alt="Expanded Preview Image">
+    <button class="lightbox-btn lightbox-next"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+
+  <!-- 18. Floating Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- 19. Back to Top Button -->
+  <button id="back-to-top" class="back-to-top" title="Back to Top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Custom JS Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
